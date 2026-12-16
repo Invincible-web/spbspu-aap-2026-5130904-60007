@@ -325,10 +325,15 @@ void vanyugin::printShapesInfo(const Shape* const* shapes, std::size_t count)
     rectangle_t frame = shapes[i]->getFrameRect();
     totalArea += area;
 
-    std::cout << "Shape #" << (i + 1) << ": " << "area = " << area << ", " << "frame = [width: " << frame.width << ", height: " << frame.height << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")]\n";
+    std::cout << "Shape #" << (i + 1) << ": "<< "area = " << area << ", "
+              << "frame = [width: " << frame.width
+              << ", height: " << frame.height
+              << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")]\n";
   }
 
   rectangle_t totalFrame = getTotalFrameRect(shapes, count);
   std::cout << "Total area: " << totalArea << "\n";
-  std::cout << "Total frame: [width: " << totalFrame.width << ", height: " << totalFrame.height << ", center: (" << totalFrame.pos.x << ", " << totalFrame.pos.y << ")]\n";
+  std::cout << "Total frame: [width: " << totalFrame.width
+            << ", height: " << totalFrame.height
+            << ", center: (" << totalFrame.pos.x << ", " << totalFrame.pos.y << ")]\n";
 }
