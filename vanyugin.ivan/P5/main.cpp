@@ -71,9 +71,18 @@ int main() {
   std::cout << std::fixed << std::setprecision(2);
 
   try {
-    vanyugin::Rectangle rect({4.0, 2.0, {1.0, 1.0}});
-    vanyugin::Ellipse ellipse({-2.0, 3.0}, 3.0, 1.5);
-    vanyugin::Triangle triangle({0.0, 0.0}, {4.0, 0.0}, {1.0, 3.0});
+    constexpr rectangle_t init_rect = {4.0, 2.0, {1.0, 1.0}};
+    constexpr point_t init_ellipse_pos = {-2.0, 3.0};
+    constexpr double init_ellipse_rx = 3.0;
+    constexpr double init_ellipse_ry = 1.5;
+    constexpr point_t init_tri_a = {0.0, 0.0};
+    constexpr point_t init_tri_b = {4.0, 0.0};
+    constexpr point_t init_tri_c = {1.0, 3.0};
+
+    vanyugin::Rectangle rect(init_rect);
+    vanyugin::Ellipse ellipse(init_ellipse_pos, init_ellipse_rx,
+                              init_ellipse_ry);
+    vanyugin::Triangle triangle(init_tri_a, init_tri_b, init_tri_c);
 
     constexpr std::size_t count = 3;
     Shape *shapes[count] = {&rect, &ellipse, &triangle};
