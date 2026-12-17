@@ -17,7 +17,7 @@ vanyugin::CompositeShape::CompositeShape(const CompositeShape& other):
     return;
   }
 
-  Shape** new_shapes = new Shape*[other.size_];
+  Shape** const new_shapes = new Shape*[other.size_];
   std::size_t created = 0;
 
   try
@@ -171,7 +171,7 @@ void vanyugin::CompositeShape::add(std::size_t index, const Shape& shape)
     throw std::out_of_range("Index out of range in CompositeShape::add");
   }
 
-  Shape* cloned = shape.clone();
+  Shape* const cloned = shape.clone();
   Shape** new_shapes = nullptr;
 
   try
@@ -268,7 +268,7 @@ void vanyugin::CompositeShape::remove(std::size_t index)
     return;
   }
 
-  Shape** new_shapes = new Shape*[size_ - 1];
+  Shape** const new_shapes = new Shape*[size_ - 1];
   for (std::size_t i = 0; i < index; ++i)
   {
     new_shapes[i] = shapes_[i];

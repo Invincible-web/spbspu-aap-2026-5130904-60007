@@ -33,9 +33,9 @@ int main()
     constexpr point_t init_tri_b = {4.0, 0.0};
     constexpr point_t init_tri_c = {1.0, 3.0};
 
-    vanyugin::Rectangle rect(init_rect);
-    vanyugin::Ellipse ellipse(init_ellipse_pos, init_ellipse_rx, init_ellipse_ry);
-    vanyugin::Triangle triangle(init_tri_a, init_tri_b, init_tri_c);
+    const vanyugin::Rectangle rect(init_rect);
+    const vanyugin::Ellipse ellipse(init_ellipse_pos, init_ellipse_rx, init_ellipse_ry);
+    const vanyugin::Triangle triangle(init_tri_a, init_tri_b, init_tri_c);
 
     vanyugin::CompositeShape composite;
     composite.append(ellipse);
